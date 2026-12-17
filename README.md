@@ -15,6 +15,50 @@ A modern, fully responsive jewellery e-commerce web application built with **Rea
 
 ---
 
+<!-- ARCH-OVERVIEW:START -->
+## 🏗️ Architecture at a Glance
+
+**Live store:** [arka-jewels.onrender.com](https://arka-jewels.onrender.com) (Render free tier, may take ~30 s to wake)
+
+### Architecture diagram
+
+```mermaid
+flowchart LR
+    U["Shopper"] --> R["React 18 SPA<br/>React Router"]
+    R --> P["Pages<br/>Home · Shop · About · Contact"]
+    P --> C["Components<br/>Navbar · Hero · Categories · ProductCard · Footer"]
+    P --> D[("src/data/products.js<br/>product catalogue")]
+    R --> CART["Cart state<br/>React useState"]
+    R --> B["npm run build → static files"]
+    B --> RD["Render static site<br/>(render.yaml)"]
+```
+
+### Basic workflow
+
+1. The shopper lands on the home page and browses categories (rings, earrings, necklaces, bracelets, pendants).
+2. The **Shop** page filters the catalogue by category and sorts it by price or name.
+3. Products can be added to the cart, which is kept in React state.
+4. The app is built into static files and served by Render.
+
+### Tech stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React 18, React Router 6, CSS (per-component stylesheets) |
+| Data | Static product catalogue in JavaScript |
+| Build | Create React App (`react-scripts`) |
+| Hosting | Render static site (`render.yaml`, `serve`) |
+
+### Algorithms
+
+| Technique | Purpose |
+|---|---|
+| **Category filter + sort comparators** | Shop page filtering and ordering |
+| **Cart total calculation** | Sum of price × quantity |
+
+No machine-learning model is used.
+<!-- ARCH-OVERVIEW:END -->
+
 ## 📖 Table of Contents
 
 - [Overview](#-overview)
